@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!--SEO--><title>Arche!Types</title><!--/SEO-->
   <link rel="preload" href="fonts/WastedYearRegular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SometypeMono-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     /* Verberg WastedYear-teksten tot het font binnen is — geen flits van een ander lettertype */
     (function(){
@@ -30,7 +31,7 @@
   </script>
   <style>
     @font-face { font-family:'WastedYear'; src:url('fonts/WastedYearRegular.woff2') format('woff2'), url('fonts/WastedYearRegular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:block; }
-    @font-face { font-family:'SometypeMono'; src:url('fonts/SometypeMono-VariableFont_wght.ttf') format('truetype'); font-weight:100 900; font-style:normal; }
+    @font-face { font-family:'SometypeMono'; src:url('fonts/SometypeMono-VariableFont_wght.woff2') format('woff2'), url('fonts/SometypeMono-VariableFont_wght.ttf') format('truetype'); font-weight:100 900; font-style:normal; }
     @font-face { font-family:'SometypeMono'; src:url('fonts/SometypeMono-Italic-VariableFont_wght.ttf') format('truetype'); font-weight:100 900; font-style:italic; }
     /* Static italic fallbacks for Chrome */
     @font-face { font-family:'SometypeMono'; src:url('fonts/static/SometypeMono-Italic.ttf') format('truetype'); font-weight:400; font-style:italic; }
@@ -47,12 +48,12 @@
     em.exclaim { font-style:italic; font-family:'SometypeMono',monospace; }
 
     /* ── CURSOR ── */
-    #cursor{position:fixed;pointer-events:none;z-index:9999;width:10px;height:10px;border-radius:50%;background:var(--fg);transform:translate(-50%,-50%)}
-    #cursor-glow{position:fixed;pointer-events:none;z-index:9998;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(212,185,106,.18) 0%,rgba(212,185,106,.07) 40%,transparent 70%);transform:translate(-50%,-50%);transition:left .12s ease-out,top .12s ease-out}
+    #cursor{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;width:10px;height:10px;border-radius:50%;background:var(--fg);transform:translate(-50%,-50%);will-change:transform}
+    #cursor-glow{position:fixed;pointer-events:none;z-index:9998;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(212,185,106,.18) 0%,rgba(212,185,106,.07) 40%,transparent 70%);transform:translate(-50%,-50%);transition:transform .12s ease-out;left:0;top:0;will-change:transform}
 
     /* ── GRAIN ── */
-    #grain{position:fixed;inset:0;pointer-events:none;z-index:9990;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;animation:gs .5s steps(2) infinite}
-    @keyframes gs{0%{background-position:0 0}25%{background-position:20px -15px}50%{background-position:-10px 20px}75%{background-position:15px 10px}}
+    #grain{position:fixed;inset:-40px;pointer-events:none;z-index:9990;opacity:.04;will-change:transform;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px;background-position:40px 40px;animation:gs .5s steps(2) infinite}
+    @keyframes gs{0%{transform:translate(0,0)}25%{transform:translate(20px,-15px)}50%{transform:translate(-10px,20px)}75%{transform:translate(15px,10px)}}
 
     /* ── INTRO + HERO LOGO ── */
     /* Beide gebruiken hetzelfde 1fr/1fr grid als de hero videos.
@@ -271,11 +272,11 @@
     }
 
     /* ── INFO OVERLAY ── */
-    #info-overlay{position:fixed;inset:0;z-index:2000;background:rgba(8,8,14,.95);backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding-top:10vh;opacity:0;pointer-events:none;transition:opacity .5s ease}
+    #info-overlay{position:fixed;inset:0;z-index:2000;background:rgba(8,8,14,.95);backdrop-filter:blur(8px);display:flex;align-items:flex-start;justify-content:center;padding-top:10vh;opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
     #info-p1,#info-p2{color:rgba(240,237,230,1) !important;}
     #info-logo-mark{color:rgba(240,237,230,1) !important;}
 
-    #info-overlay.active{opacity:1;pointer-events:all}
+    #info-overlay.active{opacity:1;pointer-events:all;visibility:visible;transition:opacity .5s ease,visibility 0s}
     #info-box{max-width:480px;width:90%;text-align:center;position:relative}
     #info-close{position:fixed;top:1.4rem;right:1.8rem;font-size:1.4rem;cursor:none;color:rgba(240,237,230,1);transition:color .2s;line-height:1}
     #info-close:hover{color:var(--fg)}
@@ -303,11 +304,11 @@
       position:fixed;z-index:3000;
       top:0;bottom:0;width:50%;
       background:#0a0a0e;
-      opacity:0;pointer-events:none;
-      transition:opacity .5s ease;
+      opacity:0;pointer-events:none;visibility:hidden;
+      transition:opacity .5s ease,visibility 0s linear .5s;
       overflow:hidden;
     }
-    #slideshow-overlay.active{opacity:1;pointer-events:all;}
+    #slideshow-overlay.active{opacity:1;pointer-events:all;visibility:visible;transition:opacity .5s ease,visibility 0s;}
     #slideshow-overlay.side-left{left:0;right:auto;}
     #slideshow-overlay.side-right{right:0;left:auto;}
 
@@ -419,7 +420,108 @@
     ::-webkit-scrollbar-track{background:transparent}
     ::-webkit-scrollbar-thumb{background:rgba(240,237,230,.12)}
 
+
+    /* ── LAADICOON: het uitroepteken wordt geschreven en weggegumd (alleen bij foto's die even nodig hebben) ── */
+    .laad-houder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:5;color:#f0ede6;opacity:1;transition:opacity .25s ease}
+    .laad-houder.is-weg{opacity:0}
+    .laad-houder .laad{height:34px;width:auto}
+    .laad-houder.laad-groot .laad{height:52px}
+    .laad-houder.laad-klein .laad{height:30px}
+    .laad{display:block;overflow:visible;
+      -webkit-mask-image:linear-gradient(to bottom,transparent 49%,#000 51%);mask-image:linear-gradient(to bottom,transparent 49%,#000 51%);
+      -webkit-mask-size:100% 200%;mask-size:100% 200%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+      -webkit-mask-position:0 93%;mask-position:0 93%;
+      animation:laad-gum var(--laad-tijd,2.15s) infinite}
+    .laad-s{fill:none;stroke:currentColor;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+    .laad-s1{animation:laad-1 var(--laad-tijd,2.15s) infinite}
+    .laad-s2{animation:laad-2 var(--laad-tijd,2.15s) infinite}
+    .laad-s3{animation:laad-3 var(--laad-tijd,2.15s) infinite}
+    @keyframes laad-1{0%,5.30%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.5,.05,.35,1)}37.12%,100%{stroke-dashoffset:0}}
+    @keyframes laad-2{0%,43.30%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.45,.1,.4,1)}53.02%,100%{stroke-dashoffset:0}}
+    @keyframes laad-3{0%,56.56%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.45,.1,.4,1)}66.28%,100%{stroke-dashoffset:0}}
+    @keyframes laad-gum{0%,76.74%{-webkit-mask-position:0 93%;mask-position:0 93%;animation-timing-function:cubic-bezier(.45,0,.35,1)}97.67%,100%{-webkit-mask-position:0 0%;mask-position:0 0%}}
+    @media (prefers-reduced-motion:reduce){.laad{animation:laad-adem 2.4s ease-in-out infinite;-webkit-mask-image:none;mask-image:none}.laad-s{animation:none;stroke-dashoffset:0}@keyframes laad-adem{50%{opacity:.35}}}
       </style>
+<script>
+/* ═══ LAADICOON ═══════════════════════════════════════════════════════════
+   Verschijnt alleen als een foto langer dan 0,3 s nodig heeft, en alleen
+   zolang die foto in beeld is. Zodra de foto er is, verdwijnt het icoon.
+   • laadIcoon.wacht(vlak, klasse) → { klaar() }   (voor de slideshow)
+   • laadIcoon.volg(img, vlak, klasse)              (voor kaarten en galerijen)
+   ═══════════════════════════════════════════════════════════════════════ */
+window.laadIcoon = (function(){
+  var SVG = '<svg class="laad" viewBox="100 -2260 760 2940" aria-hidden="true" focusable="false"> <defs> <clipPath id="LID-a" clipPathUnits="userSpaceOnUse"><path d="M783 1751Q805 1711 788 1670Q738 1540 746 1398Q749 1348 740.5 1295.5Q732 1243 715.5 1176.5Q699 1110 693 1077Q683 1020 667.5 950.0Q652 880 642.0 838.5Q632 797 609.0 707.0Q586 617 580 591Q550 469 536 355Q527 289 441 295Q418 300 382 311Q304 340 326 420Q330 437 342.0 469.5Q354 502 359 518Q403 679 403 842Q401 992 423 1066Q429 1087 430.5 1113.0Q432 1139 430.5 1171.5Q429 1204 430 1221Q431 1240 431.0 1280.0Q431 1320 432.0 1343.5Q433 1367 438.0 1400.5Q443 1434 454 1461Q469 1503 443 1561Q413 1627 396 1690Q388 1721 401.5 1741.0Q415 1761 446 1761Q488 1761 514.0 1775.0Q540 1789 555 1825Q572 1855 597 1879Q623 1907 659 1905Q696 1903 718 1873Q732 1850 756.0 1803.0Q780 1756 783 1751Z"/></clipPath> <clipPath id="LID-b" clipPathUnits="userSpaceOnUse"><path d="M686 112Q714 136 748 102Q767 83 771.5 61.5Q776 40 764 25Q739 -7 719 -26Q710 -34 701.0 -43.0Q692 -52 685.5 -59.5Q679 -67 670.0 -79.0Q661 -91 656.5 -97.5Q652 -104 643.0 -118.0Q634 -132 631.0 -137.0Q628 -142 618.0 -158.5Q608 -175 606 -178Q590 -205 583.0 -224.5Q576 -244 579.5 -269.0Q583 -294 602 -319Q613 -333 623.5 -352.5Q634 -372 639.0 -383.5Q644 -395 656.0 -423.5Q668 -452 670 -458Q678 -484 669.0 -509.0Q660 -534 638 -549Q600 -575 574 -553Q554 -536 519.5 -500.5Q485 -465 476 -456Q452 -432 436.5 -434.5Q421 -437 395 -467Q327 -545 290 -582Q261 -611 192 -599Q174 -596 163.0 -581.5Q152 -567 154 -549Q149 -494 186 -453Q274 -355 288 -337Q306 -308 315 -273Q313 -268 300.0 -238.5Q287 -209 280 -194Q275 -182 253.5 -138.5Q232 -95 222 -71Q216 -58 228.0 -39.0Q240 -20 255 -18Q329 -5 369 -39Q378 -46 394.5 -63.0Q411 -80 419 -87Q440 -106 452.0 -106.0Q464 -106 475 -86Q497 -46 530.0 -13.5Q563 19 614.5 57.0Q666 95 686 112Z"/></clipPath> </defs> <g transform="scale(1,-1)"> <g clip-path="url(#LID-a)"><path class="laad-s laad-s1" pathLength="1" stroke-width="540" d="M697 2213L406 212"/></g> <g clip-path="url(#LID-b)"><path class="laad-s laad-s2" pathLength="1" stroke-width="230" d="M119 157L693 -597"/> <path class="laad-s laad-s3" pathLength="1" stroke-width="230" d="M888 272L128 -648"/></g> </g> </svg>', VERTRAGING = 300, n = 0;
+  function maak(vlak, klasse){
+    var el = document.createElement('div');
+    el.className = 'laad-houder' + (klasse ? ' ' + klasse : '');
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = SVG.replace(/LID/g, 'laad' + (++n));
+    vlak.appendChild(el);
+    return el;
+  }
+  function wacht(vlak, klasse){
+    var el = null, gedaan = false;
+    var t = setTimeout(function(){ if(!gedaan && vlak.isConnected) el = maak(vlak, klasse); }, VERTRAGING);
+    return { klaar: function(){
+      if(gedaan) return; gedaan = true; clearTimeout(t);
+      if(el){ var e = el; el = null; e.classList.add('is-weg'); setTimeout(function(){ e.remove(); }, 260); }
+    } };
+  }
+  var geladen = function(img){ return img.complete && img.naturalWidth > 0; };
+  var staat = new WeakMap();
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var s = staat.get(e.target); if(!s) return;
+      if(e.isIntersecting && !geladen(s.img)){ if(!s.h) s.h = wacht(s.vlak, s.klasse); }
+      else if(s.h){ s.h.klaar(); s.h = null; }
+    });
+  }) : null;
+  function volg(img, vlak, klasse){
+    if(!img || !vlak || geladen(img)) return;
+    var oud = staat.get(vlak); if(oud && oud.h){ oud.h.klaar(); }
+    var s = { img: img, vlak: vlak, klasse: klasse, h: null };
+    staat.set(vlak, s);
+    var klaar = function(){
+      img.removeEventListener('load', klaar); img.removeEventListener('error', klaar);
+      if(staat.get(vlak) !== s) return;
+      if(s.h){ s.h.klaar(); s.h = null; }
+      if(io) io.unobserve(vlak);
+      staat.delete(vlak);
+    };
+    img.addEventListener('load', klaar); img.addEventListener('error', klaar);
+    if(io) io.observe(vlak); else s.h = wacht(vlak, klasse);
+  }
+  return { wacht: wacht, volg: volg };
+})();
+
+/* ═══ HERO-VIDEO IN RUST ══════════════════════════════════════════════════
+   Uit beeld: pauzeren, en als de video nog niet helemaal binnen is ook het
+   downloaden stoppen (zodat de foto's voorrang krijgen). Het laatste beeld
+   blijft staan als stilstaand plaatje. Terug in beeld: verder waar hij was.
+   ═══════════════════════════════════════════════════════════════════════ */
+window.heroVideo = (function(){
+  function binnen(v){ try { return v.duration > 0 && v.buffered.length && v.buffered.end(v.buffered.length - 1) >= v.duration - 0.5; } catch(e){ return false; } }
+  function rust(v){
+    if(!v) return; v.pause();
+    if(v._rust || binnen(v)) return;
+    var s = v.querySelector('source'), url = v.currentSrc || v.getAttribute('src') || (s && s.src); if(!url) return;
+    if(v.readyState >= 2 && v.videoWidth){
+      try { var c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); v.poster = c.toDataURL('image/jpeg', .85); } catch(e){}
+    }
+    v._rust = { url: url, t: v.currentTime || 0 };
+    v.querySelectorAll('source').forEach(function(x){ x.remove(); }); v.removeAttribute('src'); v.load();
+  }
+  function speel(v){
+    if(!v) return;
+    var o = v._rust;
+    if(o){ v._rust = null; v.src = o.url;
+      if(o.t) v.addEventListener('loadedmetadata', function(){ try { v.currentTime = o.t; } catch(e){} }, { once: true });
+      v.load(); }
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+  }
+  return { rust: rust, speel: speel };
+})();
+</script>
 <!-- ═══ MOBIELE LAAG · CSS · alleen < 768px ═══ -->
 <style id="mobile-layer-css">
 /* ═══════════════════════════════════════════════════════════════
@@ -906,7 +1008,10 @@ async function loadAll() {
 
 // ── CURSOR ──
 const cur=document.getElementById('cursor'),gl=document.getElementById('cursor-glow');
-document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';gl.style.left=e.clientX+'px';gl.style.top=e.clientY+'px';});
+(function(){ let mx=0,my=0,wacht=false;
+  const zet=()=>{ wacht=false; const t=`translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`; cur.style.transform=t; gl.style.transform=t; };
+  document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; if(!wacht){ wacht=true; requestAnimationFrame(zet); } },{passive:true});
+})();
 
 // ── INTRO ──
 // Wacht NIET op window 'load' (Safari wacht daarbij op alle media).
@@ -1072,6 +1177,10 @@ function renderVideos(videos){
       setTimeout(tryPlay, 800);
       wrap.addEventListener('mouseenter',()=>vid.style.filter='grayscale(0)');
       wrap.addEventListener('mouseleave',()=>vid.style.filter='grayscale(1)');
+      // Uit beeld (naar de projecten gescrold) → pauze; terug in beeld → verder spelen
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(es=>es.forEach(e=>{ if(!vid.isConnected) return; if(e.isIntersecting && e.intersectionRatio > 0) heroVideo.speel(vid); else heroVideo.rust(vid); }),{threshold:[0,0.01]}).observe(wrap);
+      }
     } else if(vd&&vd.type==='image'&&vd.src){
       const img=document.createElement('img');img.src=vd.src;img.alt='';img.style.cssText='width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s ease';
       wrap.addEventListener('mouseenter',()=>img.style.filter='grayscale(0)');wrap.addEventListener('mouseleave',()=>img.style.filter='grayscale(1)');wrap.appendChild(img);
@@ -1089,7 +1198,7 @@ function makeCard(p) {
 
   // Image
   const iw=document.createElement('div');iw.className='project-img-wrap';
-  if(p.image){const img=document.createElement('img');img.src=p.image;img.alt=p.title;img.loading='lazy';img.decoding='async';iw.appendChild(img);}
+  if(p.image){const img=document.createElement('img');if(p.srcset_image){img.sizes='(max-width: 768px) 100vw, 30vw';img.srcset=p.srcset_image;}img.src=p.image;img.alt=p.title;img.loading='lazy';img.decoding='async';iw.appendChild(img);laadIcoon.volg(img,iw);}
   else{const ph=document.createElement('div');ph.className='img-placeholder';ph.textContent=p.title.toUpperCase();iw.appendChild(ph);}
 
   // Right panel
@@ -1128,6 +1237,9 @@ function makeCard(p) {
   });
 
   // Desktop hover — tekst schuift uit via clip-path (geen layout shift)
+  // Met de muis op de kaart: eerste slideshow-foto alvast ophalen, zodat hij bij het klikken direct klaarstaat
+  let voorGeladen=false;
+  iw.addEventListener('mouseenter',()=>{ if(voorGeladen) return; voorGeladen=true; const f=p.l_image||p.image; if(f){ const im=new Image(); im.decoding='async'; im.src=f; } });
   iw.addEventListener('mouseenter',()=>{
     if(isMobile()) return;
     // Render inhoud eerst zodat animatie start met correcte hoogte
@@ -1226,23 +1338,35 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
     textBox.scrollTop = 0; requestAnimationFrame(meerTekst);
   }
 
+  let laadBeurt = 0, slideLaad = null;
+  const stopSlideLaad = () => { if (slideLaad) { slideLaad.klaar(); slideLaad = null; } };
+  function voorladen() {
+    // de volgende twee en de vorige foto alvast ophalen, zodat doorklikken direct gaat
+    [1, 2, -1].forEach(d => { const s = slides[(idx + d + slides.length) % slides.length];
+      if (s && s.type === 'img') { const im = new Image(); im.decoding = 'async'; im.src = s.src; } });
+  }
   function crossfadeTo(src) {
-    // Load new src into inactive img, then crossfade
+    // Laad de nieuwe foto in het onzichtbare beeld en wissel pas als hij er is
+    const beurt = ++laadBeurt;
     const incoming = activeImg === 'a' ? imgB : imgA;
     const outgoing = activeImg === 'a' ? imgA : imgB;
-    incoming.src = src;
-    incoming.onload = () => {
+    stopSlideLaad();
+    const toon = () => {
+      if (beurt !== laadBeurt) return;            // intussen al verder geklikt
+      incoming.onload = incoming.onerror = null;
+      stopSlideLaad();
       incoming.style.opacity = '1';
       outgoing.style.opacity = '0';
       activeImg = activeImg === 'a' ? 'b' : 'a';
+      voorladen();
     };
-    // If already cached, onload may not fire — force it
-    if (incoming.complete && incoming.naturalWidth) {
-      incoming.style.opacity = '1';
-      outgoing.style.opacity = '0';
-      activeImg = activeImg === 'a' ? 'b' : 'a';
-    }
+    incoming.onload = toon;
+    incoming.onerror = () => { if (beurt === laadBeurt) stopSlideLaad(); };
+    incoming.src = src;
+    if (incoming.complete && incoming.naturalWidth) toon();          // al geladen: direct, één keer
+    else slideLaad = laadIcoon.wacht(overlay, 'laad-groot');
   }
+
 
   function showSlide(i) {
     idx = (i + slides.length) % slides.length;
@@ -1256,6 +1380,7 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
       crossfadeTo(s.src);
     } else {
       // Text slide: keep current image, fade in dark + blur + text simultaneously
+      stopSlideLaad();
       setOverlayText(s.p);
       darkEl.style.opacity = '1';
       blurEl.style.opacity = '1';
@@ -1290,6 +1415,7 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
   };
 
   window.closeSlideshow = function() {
+    laadBeurt++; stopSlideLaad();
     overlay.classList.remove('active');
     textPanel.classList.remove('visible');
     darkEl.style.opacity = '0';
@@ -1337,7 +1463,7 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
   for(let i=0;i<300;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,o:Math.random()*.5+.15,tw:Math.random()*Math.PI*2,tws:(Math.random()*.005+.002)*(Math.random()<.5?1:-1)});
   function spawnShooter(){if(canvas.style.opacity!=='1')return;const a=Math.PI/6+Math.random()*Math.PI/8;shooters.push({x:Math.random()*W*.7,y:Math.random()*H*.3,vx:Math.cos(a)*(4+Math.random()*5),vy:Math.sin(a)*(4+Math.random()*5),life:1,decay:.025+Math.random()*.02,trail:[]});}
   function sched(){setTimeout(()=>{spawnShooter();sched();},3000+Math.random()*5000);}sched();
-  function draw(){ctx.clearRect(0,0,W,H);stars.forEach(s=>{s.tw+=s.tws;const a=s.o+Math.sin(s.tw)*.15;ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(240,237,230,${Math.max(0,Math.min(1,a))})`;ctx.fill();});shooters=shooters.filter(s=>s.life>0);shooters.forEach(s=>{s.trail.push({x:s.x,y:s.y});if(s.trail.length>18)s.trail.shift();s.x+=s.vx;s.y+=s.vy;s.life-=s.decay;if(s.trail.length>1){const g=ctx.createLinearGradient(s.trail[0].x,s.trail[0].y,s.x,s.y);g.addColorStop(0,'rgba(240,237,230,0)');g.addColorStop(.5,`rgba(212,185,106,${s.life*.4})`);g.addColorStop(1,`rgba(255,255,255,${s.life*.9})`);ctx.beginPath();ctx.moveTo(s.trail[0].x,s.trail[0].y);s.trail.forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(s.x,s.y);ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.stroke();}ctx.beginPath();ctx.arc(s.x,s.y,1.5,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.life})`;ctx.fill();});}
+  function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgb(240,237,230)';stars.forEach(s=>{s.tw+=s.tws;const a=s.o+Math.sin(s.tw)*.15;ctx.globalAlpha=Math.max(0,Math.min(1,a));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;shooters=shooters.filter(s=>s.life>0);shooters.forEach(s=>{s.trail.push({x:s.x,y:s.y});if(s.trail.length>18)s.trail.shift();s.x+=s.vx;s.y+=s.vy;s.life-=s.decay;if(s.trail.length>1){const g=ctx.createLinearGradient(s.trail[0].x,s.trail[0].y,s.x,s.y);g.addColorStop(0,'rgba(240,237,230,0)');g.addColorStop(.5,`rgba(212,185,106,${s.life*.4})`);g.addColorStop(1,`rgba(255,255,255,${s.life*.9})`);ctx.beginPath();ctx.moveTo(s.trail[0].x,s.trail[0].y);s.trail.forEach(p=>ctx.lineTo(p.x,p.y));ctx.lineTo(s.x,s.y);ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.stroke();}ctx.beginPath();ctx.arc(s.x,s.y,1.5,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${s.life})`;ctx.fill();});}
   // Alleen tekenen zolang de sterrenhemel (bijna) zichtbaar is; daarna pauzeren
   let on=false, hiddenAt=0;
   function tick(){ const vis=canvas.style.opacity==='1'; if(!vis && performance.now()-hiddenAt>1600){on=false;return;} draw(); requestAnimationFrame(tick); }
@@ -1479,7 +1605,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     mediaFor('m-half-bottom', v && v.right);
   }
   function playHero(on){
-    app.querySelectorAll('.m-hero video').forEach(function(v){ on ? tryPlay(v) : v.pause(); });
+    app.querySelectorAll('.m-hero video').forEach(function(v){ on ? window.heroVideo.speel(v) : window.heroVideo.rust(v); });
   }
 
   /* ── 3. Galerijen: één beeld per scherm, oneindig rond ──
@@ -1487,19 +1613,28 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
      dan springt de galerij onzichtbaar naar het echte beeld. */
   var pad = function(n){ return (n < 10 ? '0' : '') + n; };
 
+  // Bron zetten: browser kiest zelf de lichtste versie die scherp genoeg is; laadicoon als het even duurt
+  function zetBron(img){
+    if(!img || !img.dataset.src) return;
+    if(img.dataset.srcset){ img.sizes = '100vw'; img.srcset = img.dataset.srcset; }
+    img.src = img.dataset.src;
+    var slide = img.closest('.m-slide');
+    if(slide && window.laadIcoon) window.laadIcoon.volg(img, slide, 'laad-klein');
+  }
   function loadSlide(slide){
     if(!slide || slide._mLoaded) return;
     slide._mLoaded = true;
     var img = slide.querySelector('img'); if(!img || !img.dataset.src) return;
     img.onload = function(){ img.classList.add('is-loaded'); };
     img.onerror = function(){ img.classList.add('is-loaded'); };
-    img.src = img.dataset.src;
+    zetBron(img);
   }
-  function makeSlide(src, alt){
+  function makeSlide(src, alt, srcset){
     var s = document.createElement('div'); s.className = 'm-slide';
     if(src){
       var img = document.createElement('img');
       img.alt = alt || ''; img.decoding = 'async'; img.dataset.src = src;
+      if(srcset) img.dataset.srcset = srcset;
       s.appendChild(img);
     }
     return s;
@@ -1511,7 +1646,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     var n = items.length;
     track._mN = n; track._mLoop = n > 1; track._mIndex = -1; track._mDom = -1;
     var mk = function(i, clone){
-      var s = makeSlide(items[i].src, clone ? '' : items[i].alt);
+      var s = makeSlide(items[i].src, clone ? '' : items[i].alt, items[i].srcset);
       s._mReal = i;
       if(clone) s.setAttribute('aria-hidden','true');
       if(onTap){
@@ -1552,7 +1687,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if(target < 0) return;
     var to = slides[target], img = to.querySelector('img');
     to.classList.add('m-noanim');                               // geen fade bij de sprong
-    if(img){ if(!to._mLoaded){ to._mLoaded = true; img.src = img.dataset.src; } img.classList.add('is-loaded'); }
+    if(img){ if(!to._mLoaded){ to._mLoaded = true; zetBron(img); } img.classList.add('is-loaded'); }
     to.classList.add('is-active');
     track._mDom = target;
     track.scrollLeft = target * w;
@@ -1573,7 +1708,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     KINDS.forEach(function(k){
       var track = $('m-track-'+k); if(!track) return;
       var list = data[k] || [];
-      fillTrack(track, list.map(function(p){ return { src: p.image, alt: p.title }; }), function(i){ openDetail(k, i); });
+      fillTrack(track, list.map(function(p){ return { src: p.image, alt: p.title, srcset: p.srcset_image }; }), function(i){ openDetail(k, i); });
       startAt(track);
       bindTrack(track, function(){ updateRow(k); });
       updateRow(k);
@@ -1605,7 +1740,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
   var esc = function(s){ return String(s || '').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var md = function(t){ return typeof window.renderMd === 'function' ? window.renderMd(t) : esc(t); };
-  var imgsOf = function(p){ return ['image','image2','image3','image4','image5','image6','image7','image8'].map(function(x){ return p[x]; }).filter(Boolean); };
+  var imgsOf = function(p){ return ['image','image2','image3','image4','image5','image6','image7','image8'].filter(function(x){ return p[x]; }).map(function(x){ return { src: p[x], srcset: p['srcset_'+x] }; }); };
 
   function openDetail(k, i){
     var p = (data[k] || [])[i]; if(!p) return;
@@ -1615,11 +1750,11 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     // Beeldgalerij van het project (oneindig rond); eerste foto = de aangetikte foto, direct zichtbaar
     dtrack.classList.remove('is-leaving', 'is-color');
     var imgs = imgsOf(p);
-    fillTrack(dtrack, imgs.map(function(u, x){ return { src: u, alt: x ? '' : p.title }; }));
+    fillTrack(dtrack, imgs.map(function(u, x){ return { src: u.src, srcset: u.srcset, alt: x ? '' : p.title }; }));
     var first = dtrack.children[dtrack._mLoop ? 1 : 0];
     if(first){
       var im = first.querySelector('img');
-      if(im){ im.src = im.dataset.src; im.classList.add('is-loaded'); }
+      if(im){ zetBron(im); im.classList.add('is-loaded'); }
       first._mLoaded = true; first.classList.add('is-active');
     }
     src.insertBefore(dtrack, src.querySelector('.m-meta'));
@@ -1722,12 +1857,19 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     if(icon){ var cl = icon.cloneNode(true); cl.removeAttribute('id'); $('m-contact').appendChild(cl); }
   })();
 
+  function stopVideos(sel){
+    document.querySelectorAll(sel).forEach(function(v){
+      try { v.pause(); v.querySelectorAll('source').forEach(function(s){ s.remove(); }); v.removeAttribute('src'); v.load(); } catch(e){}
+    });
+  }
   function onModeChange(){
     if(isMob()){
+      stopVideos('#video-left video, #video-right video'); desktopVideosDone = false;
       if(videosData && !mobileVideosDone) renderMobileVideos(videosData);
       renderRows(); playHero(!inColl);
     } else {
-      playHero(false); if(openState){ closeDetail(true); finishClose(); }
+      playHero(false); stopVideos('.m-hero video'); mobileVideosDone = false;
+      if(openState){ closeDetail(true); finishClose(); }
       if(videosData && !desktopVideosDone && origRenderVideos){ desktopVideosDone = true; origRenderVideos(videosData); }
     }
   }
