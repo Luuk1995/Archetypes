@@ -1,12 +1,12 @@
 {
   "left": {
     "type": "video",
-    "src": "/images/PROJECT HERO VIDEO_LR.mp4",
+    "src": "/images/hero-architectuur.mp4",
     "label": "VIDEO ARCHITECTUUR"
   },
   "right": {
     "type": "video",
-    "src": "/images/OBJECT VIDEO HERO_LR.mp4",
+    "src": "/images/hero-objecten.mp4",
     "label": "VIDEO OBJECTEN"
   }
 }
