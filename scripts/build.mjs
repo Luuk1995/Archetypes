@@ -81,7 +81,7 @@ const stats = { done: 0, before: 0, after: 0, failed: 0 };
 // want opnieuw inpakken kost detail. Verkleinen gebeurt in JPEG (mozjpeg) — dat bewaart houtnerf en korrel
 // beter dan WebP. Alleen foto's met doorzichtigheid worden WebP.
 const KEEP_ORIGINAL_UP_TO = 1.5 * 1024 * 1024;
-async function variant(value, cap, quality, tag) {
+async function variant(value, cap, quality, tag, altijd = false) {
   const raw = String(value).trim().replace(/^"(.*)"$|^'(.*)'$/, '$1$2');
   if (!sharp || !raw || /^https?:\/\//i.test(raw)) return value;
   const key = tag + '|' + raw;
@@ -95,7 +95,7 @@ async function variant(value, cap, quality, tag) {
     const meta = await sharp(buf).metadata();
     const w = meta.autoOrient?.width || meta.width || 0;
     const compressed = meta.format === 'jpeg' || meta.format === 'webp';
-    if (compressed && w && w <= cap) { optCache.set(key, value); return value; }
+    if (!altijd && compressed && w && w <= cap) { optCache.set(key, value); return value; }
     if (compressed && tag === 'l' && buf.length <= KEEP_ORIGINAL_UP_TO) { optCache.set(key, value); return value; }
     const alpha = !!meta.hasAlpha;
     const hash = crypto.createHash('md5').update(buf).digest('hex').slice(0, 10);
@@ -131,15 +131,32 @@ async function shareImage(value) {
 
 // Per foto twee versies: "image…" = overzicht (lijst + mobiel), "l_image…" = groot (desktop-slideshow).
 // Je originele foto's blijven onaangeroerd.
+/* Breedte van een (originele of verkleinde) foto, voor de srcset */
+const breedtes = new Map();
+async function breedte(url) {
+  if (breedtes.has(url)) return breedtes.get(url);
+  let rel = String(url).trim().replace(/^"(.*)"$|^'(.*)'$/, '$1$2').replace(/^\/+/, '');
+  try { rel = decodeURI(rel); } catch {}
+  let w = 0;
+  try { const meta = await sharp(path.join(PUB, rel)).metadata(); w = meta.autoOrient?.width || meta.width || 0; } catch {}
+  breedtes.set(url, w); return w;
+}
+const srcUrl = (u) => { let x = String(u).trim().replace(/^"(.*)"$|^'(.*)'$/, '$1$2'); try { x = decodeURI(x); } catch {} return encodeURI(x).replace(/,/g, '%2C'); };
+
 async function rewriteImages(text) {
   const out = [];
   for (const line of text.split('\n')) {
     const m = /^(\s*)(image\d*)(\s*:\s*)(.+)$/.exec(line);
     if (!m) { out.push(line); continue; }
-    const mid = await variant(m[4], 1600, 84, 'm');   // overzicht + mobiel
-    const big = await variant(m[4], 2800, 86, 'l');   // grote desktop-slideshow
+    const mid = await variant(m[4], 1600, 84, 'm');          // overzicht + mobiel
+    const big = await variant(m[4], 2800, 86, 'l');          // grote desktop-slideshow
+    const small = await variant(m[4], 960, 85, 's', true);   // lichte kaartversie (browser kiest zelf via srcset)
     out.push(m[1] + m[2] + m[3] + mid);
     if (big !== mid) out.push(m[1] + 'l_' + m[2] + m[3] + big);
+    if (sharp && small !== mid) {
+      const ws = await breedte(small), wm = await breedte(mid);
+      if (ws && wm && ws < wm) out.push(m[1] + 'srcset_' + m[2] + m[3] + JSON.stringify(`${srcUrl(small)} ${ws}w, ${srcUrl(mid)} ${wm}w`));
+    }
   }
   return out.join('\n');
 }
