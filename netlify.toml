@@ -22,6 +22,12 @@
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 
+# Foto's en video's uit de admin: een dag in de browser bewaren (terugkerende bezoekers laden niets opnieuw)
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
 # Admin nooit in zoekmachines
 [[headers]]
   for = "/admin/*"
