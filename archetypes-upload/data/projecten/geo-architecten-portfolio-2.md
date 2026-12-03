@@ -1,5 +1,5 @@
 ---
-title: GeO Architecten - Portfolio
+title: GeO Architecten  Portfolio
 sub: IKC Knikkebol
 desc: Onder de vlag van GeO Architecten heb ik meegetekend aan een nieuw
   kinderdagverblijf in Alkmaar voor de organisatie Rollebol.
