@@ -7,8 +7,8 @@ desc: ==Een surf shack== aan het Amstelmeer. Voor deze outdoor shop is gebruik
   gemaakt van een prefab bouwmethode met lokaal hout in de rabat gevelbekleding.
   Het ontwerp is een inpassing van tijdelijke aard. Daarna worden de materialen
   teruggewonnen en hergebruikt.
-image: /images/viking_outdoor-center_arche-types.jpg
-image2: /images/viking_outdoor-center_arche-types2.jpg
+image: /images/viking_outdoor-center_arche-types2.jpg
+image2: /images/viking_outdoor-center_arche-types.jpg
 order: 2
 waarde1: ""
 waarde2: ""
