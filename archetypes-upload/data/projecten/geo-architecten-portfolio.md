@@ -1,5 +1,5 @@
 ---
-title: EMPLOOI GEO ARCHITECTEN - DE FRUITTUIN
+title: DE FRUITTUIN [GEO ARCHITECTEN]
 sub: Projectmatige Woningbouw
 desc: >-
   Onder de vlag van GeO Architecten heb ik meegetekend aan een ==agrarische
