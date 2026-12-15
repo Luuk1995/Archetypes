@@ -1,5 +1,5 @@
 ---
-title: EMPLOOI GEO ARCHITECTEN - IKC KNIKKEBOL
+title: IKC KNIKKEBOL [GEO ARCHITECTEN]
 sub: Kinderdagverblijf
 desc: Onder de vlag van GeO Architecten heb ik meegetekend aan een nieuw
   kinderdagverblijf in Alkmaar voor de organisatie Rollebol.
