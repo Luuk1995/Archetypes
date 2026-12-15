@@ -1,5 +1,5 @@
 ---
-title: EMPLOOI GEO ARCHITECTEN - NIKADEL
+title: NIKADEL [GEO ARCHITECTEN]
 sub: Projectmatige Woningbouw
 desc: Onder de vlag van GeO Architecten heb ik meegetekend aan 21 starters
   woningen in de Koog, Texel.
