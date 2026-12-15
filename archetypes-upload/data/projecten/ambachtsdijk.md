@@ -1,6 +1,6 @@
 ---
 title: AMBACHTSDIJK
-sub: Particuliere Woningbouw - Gevelrenovatie
+sub: Gevelrenovatie
 desc: Voorstel voor vernieuwde gevelafwerking van een jaren 30 woning.
 image: /images/kalverdijk-gevel_visu_lr.jpg
 order: 6
