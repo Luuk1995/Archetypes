@@ -7,5 +7,5 @@ image: /images/geo_architecten_portfolio_1_graded_v2.jpg
 image2: /images/geo_architecten_portfolio_3_graded_v2.jpg
 image3: /images/geo_architecten_portfolio_2_graded_v2.jpg
 image4: ""
-order: 99
+order: 6
 ---
