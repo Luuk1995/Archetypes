@@ -1,5 +1,5 @@
 ---
-sub: " SPORT SHOP - AMSTELMEER"
+sub: Sport Shop
 ontwerp: Arche!Types
 opdrachtgever: Viking Surfcenter
 title: VIKING OUTDOOR CENTER
@@ -9,7 +9,7 @@ desc: ==Een surf shack== aan het Amstelmeer. Voor deze outdoor shop is gebruik
   teruggewonnen en hergebruikt.
 image: /images/viking_outdoor-center_arche-types2.jpg
 image2: /images/viking_outdoor-center_arche-types.jpg
-order: 2
+order: 50
 waarde1: ""
 waarde2: ""
 waarde3: ""
