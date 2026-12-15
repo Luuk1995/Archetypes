@@ -1,6 +1,6 @@
 ---
 title: LAST PARADISE HANGOUT
-sub: KEUKEN - BAR - HANGOUT
+sub: Community Hangout
 desc: Sociale hangout voor Last Paradise. Centrale keuken, bar, eettafels en
   relax plekken. Ingericht met modulaire meubelelementen. De hangout is zo
   gedraaid dat uitzicht vanuit de slaapverblijven optimaal blijft.
