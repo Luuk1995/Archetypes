@@ -48,7 +48,7 @@
     em.exclaim { font-style:italic; font-family:'SometypeMono',monospace; }
 
     /* ── CURSOR ── */
-    #cursor{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;width:10px;height:10px;border-radius:50%;background:var(--fg);transform:translate(-50%,-50%);will-change:transform}
+    #cursor{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;width:10px;height:10px;border-radius:50%;background:#f0ede6;transform:translate(-50%,-50%);will-change:transform}
     #cursor-glow{position:fixed;pointer-events:none;z-index:9998;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(212,185,106,.18) 0%,rgba(212,185,106,.07) 40%,transparent 70%);transform:translate(-50%,-50%);transition:transform .12s ease-out;left:0;top:0;will-change:transform}
 
     /* ── GRAIN ── */
@@ -331,9 +331,20 @@
     #slideshow-overlay.side-left{left:0;right:auto;}
     #slideshow-overlay.side-right{right:0;left:auto;}
 
-    /* Two images for smooth crossfade between slides */
+    /* Two images for smooth crossfade between slides.
+       Breedte = altijd de breedte van het vlak. Hoogte = nooit lager dan het scherm (zoals voorheen),
+       maar een foto die naar verhouding langer is krijgt zijn volle hoogte: dan scrol je erdoor. */
+    .slide-scroll{
+      position:absolute;inset:0;
+      overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+      scrollbar-width:none;
+      pointer-events:none;               /* alleen de zichtbare foto ontvangt scrollen */
+    }
+    .slide-scroll::-webkit-scrollbar{display:none}
+    .slide-scroll.is-actief{pointer-events:auto}
+    #slideshow-overlay.met-tekst .slide-scroll{pointer-events:none}   /* tekstslide: niet de foto erachter scrollen */
     #slide-img-a, #slide-img-b{
-      position:absolute;inset:0;width:100%;height:100%;
+      display:block;width:100%;height:auto;min-height:100%;
       object-fit:cover;
       transition:opacity .45s ease;
     }
@@ -804,8 +815,8 @@ window.heroVideo = (function(){
 
 <!-- SLIDESHOW OVERLAY -->
 <div id="slideshow-overlay">
-  <img id="slide-img-a" src="" alt="" />
-  <img id="slide-img-b" src="" alt="" />
+  <div class="slide-scroll" id="slide-scroll-a"><img id="slide-img-a" src="" alt="" /></div>
+  <div class="slide-scroll" id="slide-scroll-b"><img id="slide-img-b" src="" alt="" /></div>
   <div id="slide-dark"></div>
   <div id="slide-blur"></div>
   <div id="slide-text-panel">
@@ -1342,6 +1353,8 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
   const overlay   = document.getElementById('slideshow-overlay');
   const imgA      = document.getElementById('slide-img-a');
   const imgB      = document.getElementById('slide-img-b');
+  const vlak      = (img) => img.parentElement;                 // het scrollvlak van een foto
+  const maakActief = (img) => { [imgA, imgB].forEach(x => vlak(x).classList.toggle('is-actief', x === img)); };
   const darkEl    = document.getElementById('slide-dark');
   const blurEl    = document.getElementById('slide-blur');
   const textPanel = document.getElementById('slide-text-panel');
@@ -1403,6 +1416,8 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
       if (beurt !== laadBeurt) return;            // intussen al verder geklikt
       incoming.onload = incoming.onerror = null;
       stopSlideLaad();
+      vlak(incoming).scrollTop = 0;                // nieuwe foto begint bovenaan; de oude vervaagt waar hij was
+      maakActief(incoming);
       incoming.style.opacity = '1';
       outgoing.style.opacity = '0';
       activeImg = activeImg === 'a' ? 'b' : 'a';
@@ -1422,6 +1437,7 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
 
     if (s.type === 'img') {
       // Hide text/blur/dark smoothly, then crossfade image
+      overlay.classList.remove('met-tekst');
       textPanel.classList.remove('visible');
       darkEl.style.opacity  = '0';
       blurEl.style.opacity  = '0';
@@ -1429,6 +1445,7 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
     } else {
       // Text slide: keep current image, fade in dark + blur + text simultaneously
       stopSlideLaad();
+      overlay.classList.add('met-tekst');
       setOverlayText(s.p);
       darkEl.style.opacity = '1';
       blurEl.style.opacity = '1';
@@ -1452,6 +1469,8 @@ document.getElementById('info-overlay').addEventListener('click',e=>{if(e.target
     activeImg = 'a';
     imgA.style.opacity = '1';
     imgB.style.opacity = '0';
+    vlak(imgA).scrollTop = 0; vlak(imgB).scrollTop = 0; maakActief(imgA);
+    overlay.classList.remove('met-tekst');
     darkEl.style.opacity = '0';
     blurEl.style.opacity = '0';
     textPanel.classList.remove('visible');
