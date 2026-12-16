@@ -18,6 +18,21 @@ collections:
           - { label: "Tweede alinea", name: "p2", widget: "text" }
           - { label: "Contact / meta (één per regel)", name: "meta", widget: "text" }
 
+      - name: "filterteksten"
+        label: "Tekst bij Projects / Objects"
+        file: "archetypes-upload/data/filterteksten.json"
+        fields:
+          - label: "Tekst bij Projects"
+            name: "bij_projects"
+            widget: "text"
+            required: false
+            hint: "Klikt iemand op Projects (of op Arche), dan wordt de rechterhelft gedimd en staat deze tekst daar in het midden. Leeg = geen tekst. Houd hem kort. Woorden in ==dubbele gelijktekens== verschijnen in het handgeschreven font."
+          - label: "Tekst bij Objects"
+            name: "bij_objects"
+            widget: "text"
+            required: false
+            hint: "Klikt iemand op Objects (of op Types), dan wordt de linkerhelft gedimd en staat deze tekst daar in het midden. Leeg = geen tekst. Houd hem kort. Woorden in ==dubbele gelijktekens== verschijnen in het handgeschreven font."
+
       - name: "videos"
         label: "Hero Video's"
         file: "archetypes-upload/data/videos.json"
