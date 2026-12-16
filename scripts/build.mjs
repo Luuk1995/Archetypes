@@ -235,6 +235,7 @@ async function main() {
 
   const info = readJSON(path.join(PUB, 'data', 'info.json'));
   const videos = readJSON(path.join(PUB, 'data', 'videos.json'));
+  const filter = readJSON(path.join(PUB, 'data', 'filterteksten.json'));   // tekst in de gedimde helft (Projects/Objects)
   const seo = { ...DEFAULT_SEO };
   const seoFile = readJSON(path.join(PUB, 'data', 'seo.json')) || {};
   for (const [k, v] of Object.entries(seoFile)) if (typeof v === 'string' && v.trim()) seo[k] = v.trim();
@@ -249,7 +250,7 @@ async function main() {
   const share = (await shareImage(shareSrc)) || (shareSrc ? (shareSrc.startsWith('/') || shareSrc.startsWith('http') ? shareSrc : '/' + shareSrc) : null);
 
   // 1. Gegevens in de pagina
-  const siteData = { v: 1, md, info, videos };
+  const siteData = { v: 1, md, info, videos, filter };
   html = fillMarker(html, 'SITE-DATA', `<script id="site-data" type="application/json">${inlineJSON(siteData)}</script>`);
   // 2. Zoekmachine-blok
   html = fillMarker(html, 'SEO', seoHead(seo, share));
