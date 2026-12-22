@@ -131,16 +131,21 @@ async function shareImage(value) {
 
 // Per foto twee versies: "image…" = overzicht (lijst + mobiel), "l_image…" = groot (desktop-slideshow).
 // Je originele foto's blijven onaangeroerd.
-/* Breedte van een (originele of verkleinde) foto, voor de srcset */
-const breedtes = new Map();
-async function breedte(url) {
-  if (breedtes.has(url)) return breedtes.get(url);
+/* Maat van een (originele of verkleinde) foto zoals de browser hem toont (rekening houdend met kanteling) */
+const maten = new Map();
+async function maat(url) {
+  if (maten.has(url)) return maten.get(url);
   let rel = String(url).trim().replace(/^"(.*)"$|^'(.*)'$/, '$1$2').replace(/^\/+/, '');
   try { rel = decodeURI(rel); } catch {}
-  let w = 0;
-  try { const meta = await sharp(path.join(PUB, rel)).metadata(); w = meta.autoOrient?.width || meta.width || 0; } catch {}
-  breedtes.set(url, w); return w;
+  let w = 0, h = 0;
+  try {
+    const meta = await sharp(path.join(PUB, rel)).metadata();
+    if (meta.autoOrient && meta.autoOrient.width) { w = meta.autoOrient.width; h = meta.autoOrient.height; }
+    else { w = meta.width || 0; h = meta.height || 0; if ((meta.orientation || 1) >= 5) [w, h] = [h, w]; }
+  } catch {}
+  const r = [w, h]; maten.set(url, r); return r;
 }
+const breedte = async (url) => (await maat(url))[0];   // voor de srcset
 const srcUrl = (u) => { let x = String(u).trim().replace(/^"(.*)"$|^'(.*)'$/, '$1$2'); try { x = decodeURI(x); } catch {} return encodeURI(x).replace(/,/g, '%2C'); };
 
 async function rewriteImages(text) {
@@ -153,6 +158,10 @@ async function rewriteImages(text) {
     const small = await variant(m[4], 960, 85, 's', true);   // lichte kaartversie (browser kiest zelf via srcset)
     out.push(m[1] + m[2] + m[3] + mid);
     if (big !== mid) out.push(m[1] + 'l_' + m[2] + m[3] + big);
+    if (sharp && m[2] === 'image') {                             // maat van de kaartfoto: kaart krijgt vooraf de juiste hoogte
+      const [w, h] = await maat(mid);
+      if (w && h) out.push(m[1] + 'maat_' + m[2] + m[3] + JSON.stringify(`${w}x${h}`));
+    }
     if (sharp && small !== mid) {
       const ws = await breedte(small), wm = await breedte(mid);
       if (ws && wm && ws < wm) out.push(m[1] + 'srcset_' + m[2] + m[3] + JSON.stringify(`${srcUrl(small)} ${ws}w, ${srcUrl(mid)} ${wm}w`));
