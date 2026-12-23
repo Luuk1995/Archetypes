@@ -17,6 +17,19 @@ collections:
           - { label: "Eerste alinea", name: "p1", widget: "text" }
           - { label: "Tweede alinea", name: "p2", widget: "text" }
           - { label: "Contact / meta (één per regel)", name: "meta", widget: "text" }
+          - label: "Bedrijfsgegevens (wettelijk verplicht)"
+            name: "bedrijf"
+            widget: "object"
+            collapsed: false
+            hint: "Staan klein onderaan het infoscherm, in de gegevens voor Google en op de privacypagina. Lege velden vallen weg."
+            fields:
+              - { label: "Naam zoals bij de KvK", name: "naam", widget: "string", required: false, default: "Arche!Types", hint: "Precies zoals je handelsnaam in het KvK-uittreksel staat." }
+              - { label: "Straat en huisnummer", name: "straat", widget: "string", required: false, hint: "Het vestigingsadres waarop je bij de KvK staat ingeschreven. Een postbus mag niet." }
+              - { label: "Postcode", name: "postcode", widget: "string", required: false }
+              - { label: "Plaats", name: "plaats", widget: "string", required: false }
+              - { label: "KvK-nummer", name: "kvk", widget: "string", required: false }
+              - { label: "Btw-id", name: "btw", widget: "string", required: false, hint: "Begint met NL en eindigt op B01 (of B02 enz.)." }
+              - { label: "Telefoon", name: "telefoon", widget: "string", required: false, hint: "Verplicht naast je e-mail. Zo schrijven: 06 1234 5678." }
 
       - name: "filterteksten"
         label: "Tekst bij Projects / Objects"
