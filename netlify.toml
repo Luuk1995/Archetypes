@@ -34,6 +34,20 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
+# Basisbeveiliging voor de hele site — onzichtbaar voor bezoekers:
+#  - niemand kan je site in een eigen pagina 'inbouwen' (frame-ancestors / X-Frame-Options)
+#  - de browser raadt geen bestandstypes (nosniff)
+#  - andere sites zien bij een klik alleen 'arche-types.nl', niet de hele link (Referrer-Policy)
+#  - camera, microfoon, locatie en betalen staan dicht (Permissions-Policy)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy = "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
 # Het oude Netlify-adres stuurt door naar het echte adres (één adres voor Google)
 [[redirects]]
   from = "https://heroic-toffee-6effb6.netlify.app/*"
