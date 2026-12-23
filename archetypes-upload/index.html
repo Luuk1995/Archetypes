@@ -302,6 +302,12 @@
     #info-logo-mark{font-size:3.5rem;font-weight:400;font-style:normal;font-family:'WastedYear','SometypeMono',monospace;line-height:1;margin-bottom:2rem;color:var(--fg)}
     #info-box p{font-size:.72rem;line-height:2.1;letter-spacing:.05em;color:var(--fg);margin-bottom:.8rem;white-space:pre-wrap}
     .info-meta{margin-top:2rem;font-size:.58rem;letter-spacing:.2em;color:var(--fg);text-transform:uppercase;line-height:2.4}
+    /* Bedrijfsgegevens (wettelijk verplicht): klein colofon onderaan het infoscherm, beheerd in de admin */
+    #info-bedrijf{margin-top:2.6rem;font-size:.5rem;letter-spacing:.2em;line-height:2.3;color:var(--fg);text-transform:uppercase}
+    #info-bedrijf .ib-r{display:block}
+    #info-bedrijf .ib{white-space:nowrap}
+    #info-bedrijf a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);cursor:none}
+    #info-bedrijf a:hover{border-bottom-color:#fff}
 
 
     /* Portret op de info-pagina: klein naast de tekst, bovenkant gelijk met de eerste alinea (voegt geen hoogte toe) */
@@ -585,6 +591,7 @@ window.heroVideo = (function(){
   #info-portrait{order:1;align-self:center;position:static!important;width:min(38vw,140px)!important;margin:1.6rem auto 0!important}
   #info-box .info-meta{order:2}
   #info-contact-btn{order:3;align-self:center}
+  #info-bedrijf{order:4}
   #info-close{top:.55rem!important;right:var(--m-edge)!important;font-family:'WastedYear','SometypeMono',monospace!important;font-size:2.2rem!important;color:#fff!important}
 
   /* ── MOBIELE APP ─────────────────────────────────────────── */
@@ -839,6 +846,7 @@ window.heroVideo = (function(){
       </svg>
       <span style="font-family:'SometypeMono',monospace;font-size:.62rem;letter-spacing:.2em;color:var(--fg);text-transform:uppercase;">Contact</span>
     </div>
+    <div id="info-bedrijf"><!--PRE:bedrijf--><!--/PRE:bedrijf--></div>
   </div>
 </div>
 
@@ -1333,6 +1341,18 @@ function renderInfo(info){
   document.getElementById('info-p1').innerHTML=italicEx(info.p1||'');
   document.getElementById('info-p2').innerHTML=italicEx(info.p2||'');
   document.getElementById('info-meta').innerHTML=info.meta.replace(/\n/g,'<br>');
+  const ib=document.getElementById('info-bedrijf'); if(ib) ib.innerHTML=bedrijfHTML(info.bedrijf);
+}
+
+// ── BEDRIJFSGEGEVENS ── korte vaste regels: naam / adres / KvK · btw / telefoon · privacy (lege velden vallen weg; past ook op mobiel)
+function bedrijfHTML(b){
+  b=b||{};
+  const e=k=>String(b[k]==null?'':b[k]).trim().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const regel=d=>{d=d.filter(Boolean);return d.length?'<span class="ib-r">'+d.map(t=>'<span class="ib">'+t+'</span>').join(' &middot; ')+'</span>':'';};
+  return regel([e('naam').replace(/!/g,'<em class="exclaim">!</em>')])
+       + regel([e('straat'), [e('postcode'),e('plaats')].filter(Boolean).join(' ')])
+       + regel([e('kvk')&&'KvK '+e('kvk'), e('btw')&&'Btw '+e('btw')])
+       + regel([e('telefoon')&&'Tel '+e('telefoon'), '<a href="/privacy.html">Privacy</a>']);
 }
 
 // ── INFO OVERLAY ──

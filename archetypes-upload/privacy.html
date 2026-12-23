@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — Arche!Types</title>
+  <meta name="description" content="Hoe Arche!Types omgaat met je gegevens: geen cookies, geen tracking.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/SometypeMono-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Privacypagina in de huisstijl. Naam, adres, KvK en contact komen uit je eigen admin-gegevens (zie script onderaan). */
+    @font-face { font-family:'WastedYear'; src:url('/fonts/WastedYearRegular.woff2') format('woff2'); font-display:swap; }
+    @font-face { font-family:'SometypeMono'; src:url('/fonts/SometypeMono-VariableFont_wght.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+    html { background:#0c0c12; }
+    body { margin:0; padding:4.5rem 1.6rem 4rem; font-family:'SometypeMono',monospace; color:#fff; }
+    main { max-width:480px; margin:0 auto; }
+    .mark { display:block; width:max-content; margin:0 auto 2.4rem; font-family:'WastedYear','SometypeMono',monospace;
+            font-size:3.5rem; line-height:1; color:#fff; text-decoration:none; }
+    h1, h2 { font-weight:400; text-transform:uppercase; letter-spacing:.2em; margin:0; }
+    h1 { font-size:.72rem; text-align:center; margin-bottom:2.4rem; }
+    h2 { font-size:.58rem; margin:2.2rem 0 .6rem; }
+    p { margin:0 0 .8rem; font-size:.72rem; line-height:2.1; letter-spacing:.05em; }
+    a { color:#fff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.4); }
+    a:hover, a:focus-visible { border-bottom-color:#fff; outline:none; }
+    .mark, .mark:hover { border:0; }
+    .klein { margin-top:2.6rem; font-size:.5rem; letter-spacing:.2em; text-transform:uppercase; }
+    .terug { display:inline-block; margin-top:1.4rem; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; padding-bottom:.25rem; }
+    em { font-style:italic; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="mark" href="/" aria-label="Naar de homepage">!</a>
+    <h1>Privacy</h1>
+
+    <p>Arche<em>!</em>Types gaat zuinig om met je gegevens. Hier staat kort wat we wel en niet doen.</p>
+
+    <h2>Wie</h2>
+    <p>Deze website is van <span id="p-naam">Arche<em>!</em>Types</span>, de ontwerpstudio van <span id="p-persoon">Imme van Straaten</span><span id="p-gegevens"></span>. Vragen over je gegevens? Mail naar <span id="p-contact">het adres in het infoscherm</span>.</p>
+
+    <h2>Deze website</h2>
+    <p>Deze site plaatst geen cookies en volgt je niet. Er zitten geen advertenties of trackers in. Letters, foto's en video's komen van onze eigen site.</p>
+    <p>De site draait bij Netlify. Zoals elke webserver legt Netlify kort technische gegevens vast, zoals je IP-adres, om de site veilig en bereikbaar te houden. Wij gebruiken die gegevens niet.</p>
+
+    <h2>Als je contact opneemt</h2>
+    <p>Mail, bel of app je ons, dan gebruiken we je naam, contactgegevens en bericht alleen om je te antwoorden. Gaan we samenwerken, dan ook voor de opdracht en de administratie.</p>
+    <p>We verkopen niets door en delen alleen wat moet, bijvoorbeeld met de Belastingdienst. Facturen bewaren we zeven jaar, want dat is de wet. Losse berichten gooien we weg zodra ze niet meer nodig zijn. Via WhatsApp gelden ook de regels van WhatsApp.</p>
+
+    <h2>Je rechten</h2>
+    <p>Je mag altijd vragen welke gegevens we van je hebben, en ze laten aanpassen of verwijderen. Ben je niet tevreden over hoe we ermee omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
+
+    <p class="klein">Bijgewerkt december 2026</p>
+    <a class="terug" href="/">Terug naar Arche<em>!</em>Types</a>
+  </main>
+
+  <script>
+    // Vult naam, adres, KvK en contactadres in vanuit je eigen admin-gegevens
+    // (Instellingen → Info & Contact → Bedrijfsgegevens, en Instellingen → Vindbaarheid).
+    // Zo staat alles op één plek en klopt deze pagina altijd met het infoscherm.
+    (async () => {
+      const e = (s) => String(s == null ? '' : s).trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const zet = (id, html) => { const el = document.getElementById(id); if (el && html) el.innerHTML = html; };
+      const haal = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+      const [info, seo] = await Promise.all([haal('/data/info.json'), haal('/data/seo.json')]);
+      const b = (info && info.bedrijf) || {};
+      zet('p-naam', e(b.naam).replace(/!/g, '<em>!</em>'));
+      zet('p-persoon', e(seo && seo.person_name));
+      const adres = [e(b.straat), [e(b.postcode), e(b.plaats)].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+      const gegevens = [adres, e(b.kvk) && 'KvK ' + e(b.kvk)].filter(Boolean).join(', ');
+      zet('p-gegevens', gegevens && ' (' + gegevens + ')');
+      zet('p-contact', e(seo && seo.email));
+    })();
+  </script>
+</body>
+</html>
